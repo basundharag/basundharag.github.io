@@ -1,6 +1,7 @@
-/* Basundhara Ghosh — personal academic site.
+/* Basundhara Ghosh: personal academic site.
    One serif family, set like a printed paper. Links are blue, as in a LaTeX
-   preprint with hyperref; nothing else on the page is coloured. */
+   preprint with hyperref; headings take a deep claret. The one picture that
+   recurs is a cone-diagram slice of a simulated cosmic web. */
 
 :root {
   --paper: #ffffff;
@@ -9,7 +10,8 @@
   --rule: #dcdcdc;
   --link: #1f4e9c;
   --visited: #5a3f8f;
-  --measure: 40rem;
+  --claret: #7a2c3c;
+  --measure: 41rem;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -19,6 +21,7 @@
     --rule: #3a3c41;
     --link: #93b4ee;
     --visited: #c0a8ec;
+    --claret: #e6a2ad;
   }
 }
 
@@ -42,23 +45,41 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-ra
 .page { max-width: var(--measure); margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
 
 /* Masthead */
-.masthead { margin-bottom: 2.25rem; }
-.site-name { font-size: 1.15rem; font-weight: 600; color: var(--ink); }
+.masthead { margin-bottom: 2.5rem; }
+.masthead-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.mini-web { height: 3.2rem; width: auto; }
+.site-name { font-size: 1.35rem; font-weight: 600; color: var(--ink); }
 .site-name:visited { color: var(--ink); }
-nav.site-nav { margin-top: .35rem; display: flex; flex-wrap: wrap; column-gap: 1.1rem; row-gap: .15rem; font-size: 1rem; }
+nav.site-nav { margin-top: .6rem; padding: .45rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  display: flex; flex-wrap: wrap; column-gap: 1.25rem; row-gap: .15rem; font-size: 1rem; }
 nav.site-nav a, nav.site-nav a:visited { color: var(--link); }
-nav.site-nav a[aria-current="page"] { color: var(--ink); }
+nav.site-nav a[aria-current="page"] { color: var(--claret); font-style: italic; }
 
-/* Home title block, centred like the head of a paper */
-.title-block { text-align: center; margin: 1.5rem 0 1.75rem; }
-.title-block .greeting { font-style: italic; color: var(--grey); margin: 0; }
-.title-block h1 { font-size: 2.6rem; font-weight: 600; line-height: 1.1; margin: .25rem 0 .5rem; letter-spacing: -.005em; }
-.title-block .affil { margin: 0; }
-.title-block nav.site-nav { justify-content: center; margin-top: 1rem; }
-.title-rule { border: 0; border-top: 1px solid var(--rule); margin: 0 0 2rem; }
+/* Home opener: name on the left, the survey wedge opening to the right.
+   It is wider than the text column below it. */
+.hero {
+  width: min(62rem, calc(100vw - 2.5rem));
+  margin: .5rem 0 0 50%; transform: translateX(-50%);
+  display: grid; grid-template-columns: minmax(15rem, 1fr) 1.45fr; column-gap: 1.5rem; align-items: center;
+}
+.hero .greeting { font-style: italic; color: var(--grey); margin: 0 0 .2rem; }
+.hero h1 { font-size: 3.1rem; font-weight: 600; line-height: 1.02; margin: 0 0 .75rem; letter-spacing: -.01em; }
+.hero .affil { margin: 0; }
+.hero-web { margin: 0; }
+.hero-web img { display: block; width: 100%; height: auto; }
+.hero-web figcaption { font-size: .85rem; font-style: italic; color: var(--grey); text-align: right; margin-top: -.25rem; }
+.hero + nav.site-nav { margin-top: 1.25rem; margin-bottom: 2.25rem; }
+@media (max-width: 760px) {
+  .hero { width: auto; margin: 0; transform: none; grid-template-columns: 1fr; }
+  .hero h1 { font-size: 2.5rem; }
+  .hero-web { margin-top: 1rem; }
+}
+@media (prefers-color-scheme: dark) {
+  .hero-web img, .mini-web { filter: invert(.92); }
+}
 
 h1 { font-size: 2rem; font-weight: 600; line-height: 1.15; margin: 0 0 1.25rem; }
-h2 { font-size: 1.3rem; font-weight: 600; margin: 2.25rem 0 .6rem; line-height: 1.3; }
+h2 { font-size: 1.35rem; font-weight: 600; margin: 2.5rem 0 .7rem; line-height: 1.3; color: var(--claret); }
 h3 { font-size: 1.1rem; font-weight: 600; margin: 1.5rem 0 .3rem; }
 p { margin: 0 0 1rem; }
 .lead { font-size: 1.125rem; }
